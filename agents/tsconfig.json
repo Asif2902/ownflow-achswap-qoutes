@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "outDir": "dist", "rootDir": ".", "types": ["node"], "declaration": true },
+  "include": ["*/agent.ts", "*/lib/**/*.ts", "*/legacy/**/*.ts", "_lib/**/*.ts", "_generated/**/*.ts"],
+  "exclude": ["**/test/**", "**/*.test.ts", "_template/**", "dist", "node_modules"]
+}

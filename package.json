@@ -1,0 +1,39 @@
+{
+  "name": "ownflow-agent-sdk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "pnpm --filter @ownflow/agent-sdk build",
+    "agents:build": "node --import tsx scripts/agents/build.mjs",
+    "agent:new": "node scripts/agents/new.mjs",
+    "agent:add": "node --import tsx scripts/agents/add.mjs",
+    "agent:test": "node scripts/agents/test.mjs",
+    "agent:validate": "node --import tsx scripts/agents/build.mjs --check",
+    "agent:run": "node --import tsx scripts/agents/run.mjs",
+    "agent:record": "node --import tsx scripts/agents/record.mjs",
+    "agent:release": "node --import tsx scripts/agents/release.mjs",
+    "agent:check": "node --import tsx scripts/agents/check.mjs",
+    "agent:serve": "node --import tsx scripts/agents/serve.mjs",
+    "agent:pay": "node --import tsx scripts/agents/pay.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@ownflow/agent-sdk": "workspace:*",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "viem": "^2.21.55",
+    "esbuild": "0.21.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "rollup": "npm:@rollup/wasm-node@^4.24.0"
+    }
+  }
+}

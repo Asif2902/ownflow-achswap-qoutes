@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "note": "recorded from a live run of eth-balance-demo on 2026-12-08",
+ "entries": {
+  "rpc:8453:eth_getBalance:[\"0x4200000000000000000000000000000000000006\",\"latest\"]": {
+   "result": "0x3cc6aecfabd0b7ea92e5"
+  }
+ }
+}

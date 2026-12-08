@@ -1,0 +1,31 @@
+{
+  "name": "@ownflow/agents",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Every OwnFlow agent: one folder each, built with @ownflow/agent-sdk. `pnpm agents:build` validates them and generates the registry the gateway imports.",
+  "main": "./dist/_generated/registry.js",
+  "types": "./dist/_generated/registry.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/_generated/registry.d.ts",
+      "default": "./dist/_generated/registry.js"
+    }
+  },
+  "scripts": {
+    "build": "node --import tsx ../scripts/agents/build.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@ownflow/agent-sdk": "workspace:*",
+    "viem": "^2.21.55",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

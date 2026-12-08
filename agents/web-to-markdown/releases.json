@@ -1,0 +1,196 @@
+{
+  "id": "web-to-markdown",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "releasedAt": "2026-11-24",
+      "schemas": {
+        "options": {
+          "type": "object",
+          "properties": {
+            "maxChars": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 100000,
+              "default": 20000,
+              "description": "Longer pages are cut at a paragraph and marked as truncated.",
+              "x-label": "Longest answer (characters)",
+              "x-help": "Longer pages are cut at a paragraph and marked as truncated.",
+              "x-max": 100000
+            },
+            "includeLinks": {
+              "type": "boolean",
+              "default": true,
+              "description": "Links are kept as Markdown links (http and https only).",
+              "x-label": "Keep links",
+              "x-help": "Links are kept as Markdown links (http and https only)."
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "markdown",
+                "plain"
+              ],
+              "default": "markdown",
+              "description": "Plain text has no Markdown symbols at all.",
+              "x-label": "Format",
+              "x-help": "Plain text has no Markdown symbols at all.",
+              "x-options": [
+                {
+                  "value": "markdown",
+                  "label": "Markdown"
+                },
+                {
+                  "value": "plain",
+                  "label": "Plain text"
+                }
+              ]
+            },
+            "drop": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "tables",
+                  "code",
+                  "quotes",
+                  "images"
+                ]
+              },
+              "maxItems": 4,
+              "default": [],
+              "description": "Kinds of content to leave out of the answer.",
+              "x-label": "Leave out",
+              "x-help": "Kinds of content to leave out of the answer.",
+              "x-options": [
+                {
+                  "value": "tables",
+                  "label": "Tables"
+                },
+                {
+                  "value": "code",
+                  "label": "Code blocks"
+                },
+                {
+                  "value": "quotes",
+                  "label": "Quotes"
+                },
+                {
+                  "value": "images",
+                  "label": "Image descriptions"
+                }
+              ],
+              "x-max": 4
+            },
+            "allowedDomains": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
+              },
+              "maxItems": 20,
+              "default": [],
+              "description": "Domains this agent may fetch (example.com also allows its subdomains). Empty = any public site.",
+              "x-label": "Only these sites",
+              "x-help": "Domains this agent may fetch (example.com also allows its subdomains). Empty = any public site.",
+              "x-max": 20
+            },
+            "analyze": {
+              "type": "boolean",
+              "default": false,
+              "description": "A model works on the page text under your Prompt settings (summarise it, extract fields). Needs a model chosen in AI Model.",
+              "x-label": "Add an AI step",
+              "x-help": "A model works on the page text under your Prompt settings (summarise it, extract fields). Needs a model chosen in AI Model."
+            },
+            "returnPage": {
+              "type": "boolean",
+              "default": true,
+              "description": "With the AI step: also send the page text next to the AI answer.",
+              "x-label": "Return the page text too",
+              "x-help": "With the AI step: also send the page text next to the AI answer."
+            }
+          },
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "commands": {
+          "default": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "description": "The https address of a public page, e.g. https://example.com/article",
+                  "x-label": "Page address",
+                  "x-help": "The https address of a public page, e.g. https://example.com/article",
+                  "x-max": 2000
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "finalUrl": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "markdown",
+                    "plain"
+                  ]
+                },
+                "markdown": {
+                  "type": "string"
+                },
+                "characters": {
+                  "type": "number"
+                },
+                "truncated": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "analysis": {
+                  "type": "string"
+                },
+                "analysisModel": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url",
+                "finalUrl",
+                "title",
+                "format",
+                "characters",
+                "truncated",
+                "source"
+              ],
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

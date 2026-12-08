@@ -1,0 +1,228 @@
+{
+  "id": "price-snapshot",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "releasedAt": "2026-11-24",
+      "schemas": {
+        "options": {
+          "type": "object",
+          "properties": {
+            "topPools": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "default": 3,
+              "description": "How many of the token's deepest pools are listed.",
+              "x-label": "Pools to list",
+              "x-help": "How many of the token's deepest pools are listed.",
+              "x-max": 8
+            },
+            "includeChange": {
+              "type": "boolean",
+              "default": true,
+              "description": "Reads the price as it was 24 hours ago (about 43,200 blocks). Needs a node that keeps old state.",
+              "x-label": "Include the 24-hour change",
+              "x-help": "Reads the price as it was 24 hours ago (about 43,200 blocks). Needs a node that keeps old state."
+            }
+          },
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "commands": {
+          "default": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string",
+                  "pattern": "^0x[0-9a-fA-F]{40}$",
+                  "description": "The token's address on Base, e.g. 0x4200000000000000000000000000000000000006",
+                  "x-label": "Token",
+                  "x-help": "The token's address on Base, e.g. 0x4200000000000000000000000000000000000006"
+                }
+              },
+              "required": [
+                "token"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "decimals": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "symbol",
+                    "decimals"
+                  ],
+                  "additionalProperties": false
+                },
+                "chainId": {
+                  "type": "number",
+                  "const": 8453
+                },
+                "block": {
+                  "type": "number"
+                },
+                "priceUsd": {
+                  "type": "number"
+                },
+                "priceMethod": {
+                  "type": "string",
+                  "enum": [
+                    "chainlink",
+                    "peg-assumed",
+                    "uniswap-v3",
+                    "aerodrome"
+                  ]
+                },
+                "pool": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dex": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "string"
+                        },
+                        "tier": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        },
+                        "quoteSideUsd": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "dex",
+                        "address",
+                        "tier",
+                        "quote",
+                        "quoteSideUsd"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "change24h": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "percent": {
+                          "type": "number"
+                        },
+                        "priceUsdThen": {
+                          "type": "number"
+                        },
+                        "blockThen": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "percent",
+                        "priceUsdThen",
+                        "blockThen"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "quoteSideLiquidityUsd": {
+                  "type": "number"
+                },
+                "topPools": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "dex": {
+                        "type": "string"
+                      },
+                      "pool": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      },
+                      "tier": {
+                        "type": "string"
+                      },
+                      "quoteSideUsd": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "dex",
+                      "pool",
+                      "quote",
+                      "tier",
+                      "quoteSideUsd"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sourcesUnavailable": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "token",
+                "chainId",
+                "block",
+                "priceUsd",
+                "priceMethod",
+                "pool",
+                "change24h",
+                "quoteSideLiquidityUsd",
+                "topPools",
+                "notes",
+                "sourcesUnavailable"
+              ],
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

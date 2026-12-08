@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest a change to the SDK, its tools or the docs
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read CONTRIBUTING.md. We keep the SDK small and its limits strict, so say what problem you have, not only what you want added.
+        Agents themselves are not added here: use the submission form linked in the README.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that you cannot do now, or can only do badly?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you change? Say what it would let an agent do, and whether it widens a limit (fetch, chain reads, secrets, store).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried instead
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the existing issues.
+          required: true
+        - label: This is not a request to add my own agent to this repository.
+          required: true
