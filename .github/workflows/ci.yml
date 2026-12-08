@@ -39,7 +39,7 @@ jobs:
           if [ -n "$added" ]; then
             echo "agents are submitted with the form, not by pull request:" >&2; echo "$added" >&2; exit 1
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: corepack enable
