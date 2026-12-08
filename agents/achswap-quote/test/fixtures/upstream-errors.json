@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "note": "hand-written error answers (shape from docs.achswap.app/developers/errors-and-limits) for the upstream-failure tests; the token list comes from tokens.json",
+ "entries": {
+  "fetch:POST:https://trade.achswap.app/api/v1/quote:{\"body\":\"{\\\"tokenIn\\\":\\\"0x3600000000000000000000000000000000000000\\\",\\\"tokenOut\\\":\\\"0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1\\\",\\\"amountIn\\\":\\\"5000000\\\",\\\"slippageBps\\\":50,\\\"chainId\\\":5042}\",\"contentType\":\"json\"}": {
+   "result": {
+    "status": 422,
+    "finalUrl": "https://trade.achswap.app/api/v1/quote",
+    "contentType": "application/json",
+    "text": "{\"error\": {\"code\": \"NO_ROUTE\", \"message\": \"No route for this pair and amount\"}, \"requestId\": \"req_synthetic\"}",
+    "truncated": false
+   }
+  },
+  "fetch:POST:https://trade.achswap.app/api/v1/quote:{\"body\":\"{\\\"tokenIn\\\":\\\"0x3600000000000000000000000000000000000000\\\",\\\"tokenOut\\\":\\\"0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1\\\",\\\"amountIn\\\":\\\"7000000\\\",\\\"slippageBps\\\":50,\\\"chainId\\\":5042}\",\"contentType\":\"json\"}": {
+   "result": {
+    "status": 401,
+    "finalUrl": "https://trade.achswap.app/api/v1/quote",
+    "contentType": "application/json",
+    "text": "{\"error\": {\"code\": \"UNAUTHORIZED\", \"message\": \"Missing or invalid API key\"}, \"requestId\": \"req_synthetic\"}",
+    "truncated": false
+   }
+  }
+ }
+}

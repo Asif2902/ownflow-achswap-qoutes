@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem (private)
+    url: https://github.com/TheOwnflow/agent-sdk/security/advisories/new
+    about: Never open a public issue for a vulnerability. Use this private form.
+  - name: Submit an agent for review
+    url: https://docs.ownflow.xyz
+    about: Agents are submitted with the form linked there, not by issue or pull request.

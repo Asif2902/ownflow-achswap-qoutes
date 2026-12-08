@@ -1,0 +1,11 @@
+# Every change needs a review from a code owner (the branch rule "Require review from Code Owners" turns this into a gate).
+* @Sukanto01899
+
+# The things a contribution must never change on its own
+/.github/ @Sukanto01899
+/scripts/ @Sukanto01899
+/packages/agent-sdk/ @Sukanto01899
+/package.json @Sukanto01899
+/pnpm-lock.yaml @Sukanto01899
+/pnpm-workspace.yaml @Sukanto01899
+/LICENSE @Sukanto01899
