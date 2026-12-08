@@ -1,4 +1,4 @@
-# ownflow-achswap-agent
+# ownflow-achswap-qoutes
 
 **[`agents/achswap-quote`](agents/achswap-quote/README.md)** is an [OwnFlow](https://docs.ownflow.xyz/guides/build-your-own-agent) agent that reports AchSwap's best route on Arc Mainnet (chain 5042) for a trade: expected and minimum output, price impact, fees, gas estimate and route splits, with supporting chain data. Data only.
 
@@ -12,8 +12,8 @@ This repository is a copy of the [OwnFlow Agent SDK](https://github.com/TheOwnfl
 You need Node.js 20 or newer and pnpm 9.
 
 ```bash
-git clone https://github.com/Asif2902/ownflow-achswap-agent.git
-cd ownflow-achswap-agent
+git clone https://github.com/Asif2902/ownflow-achswap-qoutes.git
+cd ownflow-achswap-qoutes
 pnpm install
 ```
 
