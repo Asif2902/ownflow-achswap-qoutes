@@ -16,4 +16,4 @@ Base mainnet, read directly from the chain (read only).
 
 ## Data only
 
-No advice, recommendations or predictions.
+Returns raw balance data only.
