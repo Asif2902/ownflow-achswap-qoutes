@@ -25,7 +25,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "viem": "^2.21.55",
+    "viem": "^2.58.13",
     "zod": "^3.23.8",
     "zod-to-json-schema": "^3.24.5"
   },
