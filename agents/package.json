@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@ownflow/agent-sdk": "workspace:*",
-    "viem": "^2.21.55",
+    "viem": "^2.58.13",
     "zod": "^3.23.8"
   },
   "devDependencies": {
