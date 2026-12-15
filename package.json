@@ -27,9 +27,9 @@
   "devDependencies": {
     "@ownflow/agent-sdk": "workspace:*",
     "tsx": "^4.19.2",
-    "typescript": "^5.6.3",
+    "typescript": "^7.0.2",
     "viem": "^2.21.55",
-    "esbuild": "0.21.5"
+    "esbuild": "0.28.2"
   },
   "pnpm": {
     "overrides": {
